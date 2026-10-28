@@ -1,4 +1,4 @@
-# Trabajo-IA-Metrorey-
+# Trabajo-IA-Metrorrey-
 Práctica de Inteligencia Artificial (2026-27): Cálculo del trayecto óptimo en el Metro de Monterrey
 
 Participantes:
@@ -6,3 +6,4 @@ Participantes:
 Nombre                     user
 
 David Sobrino Rodriguez--->davidverin8-dot
+Sergio Morcuende Castell--->sergiomorcuendecastell
