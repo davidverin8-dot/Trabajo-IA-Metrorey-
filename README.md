@@ -8,3 +8,5 @@ Nombre                     user
 David Sobrino Rodriguez--->davidverin8-dot
 
 Sergio Morcuende Castell--->sergiomorcuendecastell
+
+Adrián Pajuelo San Juan--->adrianpajuelo
