@@ -1,0 +1,15 @@
+﻿Nombre conjunto de datos,Etiqueta del campo o variable,Descripción,Tipo de dato,Rango o valores que permite el campo,Especificaciones y/o reglas de interpretación
+Paradas_STCM_2024_2025,periodo,Año de referencia al que pertenece la información de la ruta.,Número entero,"2024, 2025",Indica si el registro correspondiente al año calendario dentro del periodo octubre 2024 – septiembre 2025.
+Paradas_STCM_2024_2025,mes,Mes del registro o de actualización de la información.,Texto,"Enero, Febrero, Marzo, Abril, Mayo, Junio, Julio, Agosto, Septiembre, Octubre, Noviembre, Diciembre",Permite ubicar la temporalidad del registro dentro del periodo operativo.
+Paradas_STCM_2024_2025,modalidad_SETME,"Tipo de servicio o modalidad operativa de la ruta, según la clasificación oficial del SETME.",Número entero,"Troncales, Directas, Alimentadoras, Remanentes.","Modalidades: 
+1. Ruta Troncal:destinada para unidades que circulan de manera exclusiva por 
+los corredores de mayor demanda. 
+2. Ruta Alimentadora: destinada para unidades que movilizan pasajeros desde y 
+hacia las Terminales de Integración, estaciones o corredores de Rutas Troncales. 
+3. Ruta Directa: destinada para unidades que movilizan pasajeros desde y hacia las estaciones de las líneas del metro dentro de la circunscripción de la Zona Metropolitana de Monterrey.
+4. Ruta Remanente Administrada y operada por el Estado o por medio de contratos administrativos de operación o permisos con las modalidades de Líneas de Metro y Rutas de Transmetro bajo Competencia del Sistema de Transporte Colectivo Metrorrey:"
+Paradas_STCM_2024_2025,tipo_servicio,Modalidad de servicio según la ofertada en STC Metrorrey.,Texto,"Líneas de Metro, Rutas de Transmetro",El Sistema de Transporte Colectivo Metrorrey actualmente cuenta con 2 tipos de servicio : Lineas de Metro y Rutas de Transmetro
+Paradas_STCM_2024_2025,nombre_ruta,"Nombre o denominación oficial de la Ruta de Transmetro, equivalente a la Línea de Metro.",Texto,Texto libre con el nombre o número de la ruta.,"Ejemplo:""TALLERES - NO REELECCION"" . Permite identificar cada recorrido único."
+Paradas_STCM_2024_2025,latitud,Coordenada de latitud Norte,Alfanumerico,Coordenada geográfica de Latitud,grados (°) minutos (′) segundos (″)
+Paradas_STCM_2024_2025,longitud,Coordenada de longitud Este,Alfanumerico,Coordenada geográfica de Longitud,grados (°) minutos (′) segundos (″)
+Paradas_STCM_2024_2025,ubicación_parada,"Nombre o denominación oficial de la Estación en Líneas de Metro, equivalente a la Parada de Rutas de Transmetro",Texto,Texto libre con el nombre o número de la ruta.,"Ejemplo:""TALLERES"" . Permite identificar cada recorrido único."
