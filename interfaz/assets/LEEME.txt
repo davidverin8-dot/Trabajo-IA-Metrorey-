@@ -1,0 +1,4 @@
+aquí las imágenes del diseño:
+  logo.png      -> logo de Metrorrey (sale a los dos lados de la cabecera)
+  noticia.jpg   -> foto de la noticia de la pantalla Avisos
+
