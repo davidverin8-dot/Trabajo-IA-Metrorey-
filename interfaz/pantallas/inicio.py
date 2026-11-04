@@ -2,7 +2,7 @@ import flet as ft
 import tema
 from componentes import pantalla, tarjeta, punto_linea, titulo, subtitulo
 from datos_csv import cargar_estaciones
-from logica import direcciones, proximo_tren_min
+from logica import direcciones, proximo_tren_min, tiempoProxTren
 
 
 def crear(page, estado, ir_a):
@@ -18,7 +18,7 @@ def crear(page, estado, ir_a):
                 f"Dirección: {t['nombre']}", weight=ft.FontWeight.BOLD, size=13,
                 style=ft.TextStyle(decoration=ft.TextDecoration.UNDERLINE)))
             filas.append(ft.Text(
-                f"Próximo tren: {proximo_tren_min(id_estacion, t['id'])} minutos", size=13))
+                f"Próximo tren: {tiempoProxTren(id_estacion, t['id'])} minutos", size=13))
         page.show_dialog(ft.AlertDialog(
             content=ft.Column(filas, tight=True, spacing=6),
             actions=[ft.TextButton("Cerrar", on_click=lambda ev: page.pop_dialog())],
