@@ -64,8 +64,84 @@ def mostrarG(Grafo, titulo="Mapa del Metro"):
  nx.draw(Grafo, pos, with_labels=True, node_color=colores, edge_color='blue', node_size=400, font_size=8)
         
  plt.title(titulo)
- plt.show()
+ plt.savefig("grafico.png", dpi=300, bbox_inches="tight")
+
+def calcular_heuristica(estacion, destino):
+     
+     estacion_actual = estaciones[estacion]
+     estacion_destino = estaciones[destino]
+     VMedia = 30  #KM/H (18,64 millas por hora)https://metromonterrey.com/
+     R = 6371  # Radio de la Tierra 
+
+    #Aplico la fórmula de Haversine para calcular distancia recta entre 2 estaciones(estan en cordenadas)
+     dist_x = math.radians(estacion_actual.long - estacion_destino.long)
+     dist_y = math.radians(estacion_actual.lat - estacion_destino.lat)
+
+     distancia_recto = 2*R*math.asin(math.sqrt(math.sin(dist_y/2)**2+math.cos(math.radians(estacion_actual.lat))*math.cos(math.radians(estacion_destino.lat))*math.sin(dist_x/2)**2))
+
+     tiempo_estimado = distancia_recto / (VMedia / 60)  # km/min
+
+     return tiempo_estimado
+
+#funcion g(n),aqui sierra haremos los cambios extra de tiempo
+def calcular_tiempo(estacion, destino, hora_punta=True):
+
+    datos_vecino=estaciones[estacion].vecinos[destino]
+    tiempo=0
+
+    if(datos_vecino["trans"]==1):
+        if(hora_punta):
+            tiempo=datos_vecino["tiempo"]+datos_vecino["frecA"]
+        else:
+            tiempo=datos_vecino["tiempo"]+datos_vecino["frecB"]
+    else:
+        tiempo=datos_vecino["tiempo"]
+
+    return tiempo
         
+
+def a_estrella(inicio, destino, hora_punta=True):
+
+    pendientes = []
+    heapq.heappush(pendientes, (calcular_heuristica(inicio, destino), inicio))
+
+    tiempo_g = {inicio: 0}
+    tiempo_f = {inicio: calcular_heuristica(inicio, destino)}
+    anterior = {inicio: None}
+    estaciones_visitadas = set()
+    ruta = []
+
+    if inicio not in estaciones or destino not in estaciones:
+        return None, float("inf")
+
+    while pendientes:
+        tiempo_actual, estacion_actual = heapq.heappop(pendientes)
+
+        if estacion_actual == destino:
+            ruta.append(estacion_actual)
+            while anterior[estacion_actual] is not None:
+                estacion_actual = anterior[estacion_actual]
+                ruta.append(estacion_actual)
+
+            ruta.reverse() 
+            return ruta, tiempo_g[destino]
+        else:
+            if estacion_actual not in estaciones_visitadas:
+                estaciones_visitadas.add(estacion_actual)
+
+                for vecino in estaciones[estacion_actual].vecinos.items():
+                    if vecino[0] not in estaciones_visitadas:
+                        tiempo_vecino = calcular_tiempo(estacion_actual, vecino[0], hora_punta)
+                        nuevo_tiempo_g= tiempo_g[estacion_actual] + tiempo_vecino
+
+                        if vecino[0] not in tiempo_g or nuevo_tiempo_g < tiempo_g[vecino[0]]:
+                            tiempo_g[vecino[0]] = nuevo_tiempo_g
+                            anterior[vecino[0]] = estacion_actual
+                            tiempo_f[vecino[0]] = nuevo_tiempo_g + calcular_heuristica(vecino[0], destino)
+                            heapq.heappush(pendientes, (tiempo_f[vecino[0]], vecino[0])) #f(n) = g(n) + h(n)
+
+    return None, float("inf")
+
     
 if __name__ == "__main__":
     
@@ -163,83 +239,6 @@ if __name__ == "__main__":
     vecinos("General I. Zaragoza_L2", "General I. Zaragoza_L3", 0)
     
     mostrarG(Grafo, titulo="Mapa del Metro")
-
-#funcion h(n)
-def calcular_heuristica(estacion, destino):
-     
-     estacion_actual = estaciones[estacion]
-     estacion_destino = estaciones[destino]
-     VMedia = 30  #KM/H (18,64 millas por hora)https://metromonterrey.com/
-     R = 6371  # Radio de la Tierra 
-
-    #Aplico la fórmula de Haversine para calcular distancia recta entre 2 estaciones(estan en cordenadas)
-     dist_x = math.radians(estacion_actual.long - estacion_destino.long)
-     dist_y = math.radians(estacion_actual.lat - estacion_destino.lat)
-
-     distancia_recto = 2*R*math.asin(math.sqrt(math.sin(dist_y/2)**2+math.cos(math.radians(estacion_actual.lat))*math.cos(math.radians(estacion_destino.lat))*math.sin(dist_x/2)**2))
-
-     tiempo_estimado = distancia_recto / (VMedia / 60)  # km/min
-
-     return tiempo_estimado
-
-#funcion g(n),aqui sierra haremos los cambios extra de tiempo
-def calcular_tiempo(estacion, destino, hora_punta=True):
-
-    datos_vecino=estaciones[estacion].vecinos[destino]
-    tiempo=0
-
-    if(datos_vecino["trans"]==1):
-        if(hora_punta):
-            tiempo=datos_vecino["tiempo"]+datos_vecino["frecA"]
-        else:
-            tiempo=datos_vecino["tiempo"]+datos_vecino["frecB"]
-    else:
-        tiempo=datos_vecino["tiempo"]
-
-    return tiempo
-        
-
-def a_estrella(inicio, destino, hora_punta=True):
-
-    pendientes = []
-    heapq.heappush(pendientes, (calcular_heuristica(inicio, destino), inicio))
-
-    tiempo_g = {inicio: 0}
-    tiempo_f = {inicio: calcular_heuristica(inicio, destino)}
-    anterior = {inicio: None}
-    estaciones_visitadas = set()
-    ruta = []
-
-    if inicio not in estaciones or destino not in estaciones:
-        return None, float("inf")
-
-    while pendientes:
-        tiempo_actual, estacion_actual = heapq.heappop(pendientes)
-
-        if estacion_actual == destino:
-            ruta.append(estacion_actual)
-            while anterior[estacion_actual] is not None:
-                estacion_actual = anterior[estacion_actual]
-                ruta.append(estacion_actual)
-
-            ruta.reverse() 
-            return ruta, tiempo_g[destino]
-        else:
-            if estacion_actual not in estaciones_visitadas:
-                estaciones_visitadas.add(estacion_actual)
-
-                for vecino in estaciones[estacion_actual].vecinos.items():
-                    if vecino[0] not in estaciones_visitadas:
-                        tiempo_vecino = calcular_tiempo(estacion_actual, vecino[0], hora_punta)
-                        nuevo_tiempo_g= tiempo_g[estacion_actual] + tiempo_vecino
-
-                        if vecino[0] not in tiempo_g or nuevo_tiempo_g < tiempo_g[vecino[0]]:
-                            tiempo_g[vecino[0]] = nuevo_tiempo_g
-                            anterior[vecino[0]] = estacion_actual
-                            tiempo_f[vecino[0]] = nuevo_tiempo_g + calcular_heuristica(vecino[0], destino)
-                            heapq.heappush(pendientes, (tiempo_f[vecino[0]], vecino[0])) #f(n) = g(n) + h(n)
-
-    return None, float("inf")
 
 # PRUEBAS
 
