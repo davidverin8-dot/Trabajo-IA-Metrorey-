@@ -2,7 +2,7 @@ import flet as ft
 import tema
 from componentes import pantalla, tarjeta, punto_linea, titulo, subtitulo
 from datos_csv import cargar_estaciones
-from logica import direcciones, proximo_tren_min, tiempoProxTren
+from logica import direcciones, tiempoProxTren
 
 
 def crear(page, estado, ir_a):
