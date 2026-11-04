@@ -24,6 +24,6 @@ P = CLARO #para ir de claro a oscuro, es basicamente el switch
 COLORES_LINEA = {1: "#F2C500", 2: "#2E9E44", 3: "#D62828"}
 
 
-def usar(oscuro):
+def colorUsado(oscuro):
     global P
     P = OSCURO if oscuro else CLARO
