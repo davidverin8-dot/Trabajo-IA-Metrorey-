@@ -2,6 +2,7 @@ import csv
 
 
 def cargar_estaciones():
+    #leemos el csv
     with open("datos/estaciones.csv", encoding="utf-8-sig") as archivo:
         lineas = archivo.readlines()
         if not lineas:
@@ -11,7 +12,7 @@ def cargar_estaciones():
         separador = ";" if ";" in lineas[0] else ","
         lector = csv.DictReader(lineas, delimiter=separador)
 
-        # convierte tood en minusculas y elimina espacios
+        # convierte tood en minusculas para que no se raye el python al leer y elimina espacios
         if lector.fieldnames:
             lector.fieldnames = [col.strip().lower() for col in lector.fieldnames]
 
@@ -41,3 +42,34 @@ def cargar_estaciones():
             })
 
         return estaciones
+
+def cargar_tiempos():
+    #leemos el csv
+    with open("datos/tiempos.csv", encoding="utf-8-sig") as archivo:
+        lineas = archivo.readlines()
+        if not lineas:
+            return []
+        #lo que el csv usa para separar
+        separador = ";" if ";" in lineas[0] else ","
+        lector = csv.DictReader(lineas, delimiter=separador)
+        #convertimos todo en minuscula para que no se raye el python al leer y elimina espacion
+        if lector.fieldnames:
+            lector.fieldnames = [col.strip().lower() for col in lector.fieldnames]
+
+        tiempos = []
+        for fila in lector:
+            origen = str(fila.get("origen") or fila.get("origen_id") or "").strip().lower().replace(" ", "_")
+            destino = str(fila.get("destino") or fila.get("destino_id") or "").strip().lower().replace(" ", "_")
+            #ya que hemos sacado el origen y el destino pillamos el timepo del tramo
+            tiempo_raw = str(fila.get("tiempotramo") or "0").replace(",", ".").strip()
+
+            if not origen or not destino:
+                continue
+
+            tiempos.append({
+                "origen": origen,
+                "destino": destino,
+                "tiempo_tramo": float(tiempo_raw) if tiempo_raw != "null" else 0.0
+            })
+
+        return tiempos
