@@ -1,22 +1,27 @@
 from datos import cargar_estaciones
 from motor import buscar_ruta
+from datos_csv import cargar_tiempos
 
 
 def calcular(estado):
-    """Calcula la ruta con lo que haya en el estado."""
+    #lo que pasa si el usuario no introduce origen y/o destino
     estado.ruta = None
     if not estado.origen or not estado.destino:
         return "Elige origen y destino"
     if estado.origen == estado.destino:
         return "Origen y destino son la misma estación"
+    #si esta eso bien introducido vamos a llamr la funcion donde implementamos el algoritmo A*
     try:
-        r = buscar_ruta(estado.origen, estado.destino, dict(estado.preferencias))
+        tiempo = buscar_ruta(estado.origen, estado.destino, dict(estado.preferencias))
+    #lo tenemos guardado en una variable y ahora miramos que no nos haya devuelto un error, y si tenemos error devolvemos un mensaje
     except Exception as ex:
-        return f"Error al calcular la ruta: {ex}"
-    if not r["camino"]:
+        return f"Error al calcular la ruta {ex}"
+    if not tiempo["camino"]:
         return "No hay camino entre esas estaciones"
-    estado.ruta = r
-    return None
+    #si no hay errores y el algoritmo funciona devuelves el tiempo
+    estado.ruta = tiempo
+    #antes guardamos el valor del tiempo dentro del objeto y ahora lo devolvemos
+    return estado.ruta
 
 
 def direcciones(estacion_id):
@@ -27,6 +32,13 @@ def direcciones(estacion_id):
     return [t for t in extremos if t["id"] != estacion_id]
 
 
-def proximo_tren_min(estacion_id, terminal_id):
-    """INVENTADO: minutos hasta el próximo tren. Sustituir por horarios o frecuencias reales."""
-    return (sum(map(ord, estacion_id + terminal_id)) % 9) + 2
+def tiempoProxTren(origen_id, destino_id, terminal_id):
+    todosTiempos = cargar_tiempos()
+    esteViaje = None
+    for tiempo in todosTiempos:
+        if tiempo["origen"] == origen_id and tiempo["destino"] == destino_id:
+            esteViaje = todosTiempos["tiempo_viaje"]
+            break;
+
+    espera = tiempoProxTren(origen_id, terminal_id)
+    return esteViaje + espera
