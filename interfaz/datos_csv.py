@@ -45,7 +45,7 @@ def cargar_estaciones():
 
 def cargar_tiempos():
     #leemos el csv
-    with open("datos/tiempos.csv", encoding="utf-8-sig") as archivo:
+    with open("datos/tiempo.csv", encoding="latin-1") as archivo:
         lineas = archivo.readlines()
         if not lineas:
             return []
