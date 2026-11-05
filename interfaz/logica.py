@@ -20,8 +20,8 @@ def calcular(estado):
         return "No hay camino entre esas estaciones"
     #si no hay errores y el algoritmo funciona devuelves el tiempo
     estado.ruta = tiempo
-    #antes guardamos el valor del tiempo dentro del objeto y ahora lo devolvemos
-    return estado.ruta
+    #antes guardamos el valor del tiempo dentro del objeto y ahora lo devolvemos None porque el calculo ha funcionado
+    return None
 
 
 def direcciones(estacion_id):
@@ -34,7 +34,10 @@ def direcciones(estacion_id):
 
 def tiempoProxTren(estacion_id, terminal_id):
     todosTiempos = cargar_tiempos()
+    #datos csv impresos
+    print(f"Buscando tiempo entre {estacion_id} y {terminal_id} en {len(todosTiempos)} registros.")
     for tiempo in todosTiempos:
-        if tiempo.get("origen") == estacion_id and tiempo.get("destino") == terminal_id:
-            return tiempo.get("tiempo_viaje", 5) #devuelve el tiempo o si no un 5 por defecto
-    return 4 #devuelve el cuatro (valor que se ha buscado en datos reales) si no hay un tiempo calculado
+       #conversion a minusucula para que el programa lo lea bien
+        if str(tiempo.get("origen", "")).strip().lower() == str(estacion_id).strip().lower() and str(tiempo.get("destino", "")).strip().lower() == str(terminal_id).strip().lower():
+            return float(tiempo.get("tiempo_viaje", 5))
+    return 4  #devuelve el 4 porque es lo que siempre pone en el csv
