@@ -32,13 +32,9 @@ def direcciones(estacion_id):
     return [t for t in extremos if t["id"] != estacion_id]
 
 
-def tiempoProxTren(origen_id, destino_id, terminal_id):
+def tiempoProxTren(estacion_id, terminal_id):
     todosTiempos = cargar_tiempos()
-    esteViaje = None
     for tiempo in todosTiempos:
-        if tiempo["origen"] == origen_id and tiempo["destino"] == destino_id:
-            esteViaje = todosTiempos["tiempo_viaje"]
-            break;
-
-    espera = tiempoProxTren(origen_id, terminal_id)
-    return esteViaje + espera
+        if tiempo.get("origen") == estacion_id and tiempo.get("destino") == terminal_id:
+            return tiempo.get("tiempo_viaje", 5) #devuelve el tiempo o si no un 5 por defecto
+    return 4 #devuelve el cuatro (valor que se ha buscado en datos reales) si no hay un tiempo calculado
