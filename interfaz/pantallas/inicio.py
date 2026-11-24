@@ -41,7 +41,11 @@ def crear(page, estado, ir_a):
     filas = []
     favs = [f for f in estado.favoritos if f in por_id]
     if not favs:
-        favs = [e["id"] for e in estaciones[:4]]
+        lineas_vistas = []
+        for e in estaciones:
+            if e["linea"] not in lineas_vistas:
+                favs.append(e["id"])
+                lineas_vistas.append(e["linea"])
     for i in range(0, len(favs), 2):
         par = [carta(f) for f in favs[i:i + 2]]
         if len(par) == 1:
