@@ -6,11 +6,12 @@ import pandas as pd
 
 class Estacion:
     
-    def __init__(self, nombre, linea, lat, long):
+    def __init__(self, nombre, linea, lat, long, acc=True):
         self.nombre = nombre
         self.linea = linea
         self.lat = lat
         self.long = long
+        self.acc = acc
         self.vecinos = {}
         
     
@@ -24,8 +25,8 @@ class Estacion:
         
 estaciones = {}
 
-def addEst(nombre, linea, lat, long):
-    estaciones[nombre] = Estacion(nombre, linea, lat, long)
+def addEst(nombre, linea, lat, long, acc=True):
+    estaciones[nombre] = Estacion(nombre, linea, lat, long, acc)
         
     
 def vecinos(id1, id2, t):
@@ -84,7 +85,7 @@ def calcular_heuristica(estacion, destino):
      return tiempo_estimado
 
 #funcion g(n),aqui sierra haremos los cambios extra de tiempo
-def calcular_tiempo(estacion, destino, hora_punta=True):
+def calcular_tiempo(estacion, destino, hora_punta=True, acc=False):
 
     datos_vecino=estaciones[estacion].vecinos[destino]
     tiempo=0
@@ -98,10 +99,46 @@ def calcular_tiempo(estacion, destino, hora_punta=True):
         tiempo=datos_vecino["tiempo"]
 
     return tiempo
-        
 
-def a_estrella(inicio, destino, hora_punta=True):
 
+PENAL_TRANS = 1000   # 1 transbordo "pesa" mas que cualquier ruta -> minimiza transbordos
+PENAL_ACC = 1000     # entrar en una estacion no accesible "pesa" mucho
+ 
+# NUEVO: coste que usa A* = tiempo real + penalizaciones
+def calcular_coste(estacion, destino, hora_punta=True, acc=False, evitar_trans=False):
+
+    coste = calcular_tiempo(estacion, destino, hora_punta)
+
+    if evitar_trans and estaciones[estacion].vecinos[destino]["trans"] == 1:
+        coste += PENAL_TRANS
+
+    if acc and not estaciones[destino].acc:
+        coste += PENAL_ACC
+
+    return coste
+
+
+def tiempo_real_ruta(ruta, hora_punta=True):
+    total = 0
+    for i in range(len(ruta) - 1):
+        a = ruta[i]
+        b = ruta[i + 1]
+        total += calcular_tiempo(a, b, hora_punta)
+    return total
+
+def contar_transbordos(ruta):
+    total = 0
+    for i in range(len(ruta) - 1):
+        a = ruta[i]
+        b = ruta[i + 1]
+        total += estaciones[a].vecinos[b]["trans"]
+    return total
+
+def a_estrella(inicio, destino, hora_punta=True, acc=False, evitar_trans=False):
+
+    if inicio not in estaciones or destino not in estaciones:
+        return None, float("inf")
+    
     pendientes = []
     heapq.heappush(pendientes, (calcular_heuristica(inicio, destino), inicio))
 
@@ -110,9 +147,6 @@ def a_estrella(inicio, destino, hora_punta=True):
     anterior = {inicio: None}
     estaciones_visitadas = set()
     ruta = []
-
-    if inicio not in estaciones or destino not in estaciones:
-        return None, float("inf")
 
     while pendientes:
         tiempo_actual, estacion_actual = heapq.heappop(pendientes)
@@ -124,14 +158,14 @@ def a_estrella(inicio, destino, hora_punta=True):
                 ruta.append(estacion_actual)
 
             ruta.reverse() 
-            return ruta, tiempo_g[destino]
+            return ruta, tiempo_real_ruta(ruta, hora_punta)
         else:
             if estacion_actual not in estaciones_visitadas:
                 estaciones_visitadas.add(estacion_actual)
 
                 for vecino in estaciones[estacion_actual].vecinos.items():
                     if vecino[0] not in estaciones_visitadas:
-                        tiempo_vecino = calcular_tiempo(estacion_actual, vecino[0], hora_punta)
+                        tiempo_vecino = calcular_coste(estacion_actual, vecino[0], hora_punta, acc, evitar_trans)
                         nuevo_tiempo_g= tiempo_g[estacion_actual] + tiempo_vecino
 
                         if vecino[0] not in tiempo_g or nuevo_tiempo_g < tiempo_g[vecino[0]]:
@@ -262,3 +296,8 @@ print("Tiempo:", tiempo)
 ruta, tiempo = a_estrella("Talleres", "EstacionInventada")
 print("Ruta:", ruta)
 print("Tiempo:", tiempo)
+
+ruta, tiempo = a_estrella("Talleres", "Hospital Metropolitano", evitar_trans=True)
+print("Ruta:", ruta)
+print("Tiempo real:", tiempo)
+print("Transbordos:", contar_transbordos(ruta))
