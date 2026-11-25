@@ -84,49 +84,61 @@ def calcular_heuristica(estacion, destino):
 
      return tiempo_estimado
 
-#funcion g(n),aqui sierra haremos los cambios extra de tiempo
-def calcular_tiempo(estacion, destino, hora_punta=True, acc=False):
 
-    datos_vecino=estaciones[estacion].vecinos[destino]
-    tiempo=0
+def minutos(hhmm):
+    return (hhmm // 100) * 60 + hhmm % 100
 
-    if(datos_vecino["trans"]==1):
-        if(hora_punta):
-            tiempo=datos_vecino["tiempo"]+datos_vecino["frecA"]
-        else:
-            tiempo=datos_vecino["tiempo"]+datos_vecino["frecB"]
+def hhmm(minutos):
+    minutos = int(minutos) % 1440
+    return (minutos // 60) * 100 + minutos % 60
+
+def horaPunta(minutos):
+    m = minutos % 1440
+    return 360 <= m <= 570 or 1020 <= m <= 1260
+
+def espera(llegada, frec):
+    if(llegada % frec == 0):
+        return 0
     else:
-        tiempo=datos_vecino["tiempo"]
+        return frec - (llegada % frec)
+
+
+#funcion g(n),aqui sierra haremos los cambios extra de tiempo
+#Ya hecho, la hora se recibe en minutos.
+def tiempo(estacion, destino, hora_actual):
+
+    datos_vecino = estaciones[estacion].vecinos[destino]
+    tiempo = datos_vecino["tiempo"]
+
+    if datos_vecino["trans"] == 1:
+        llegada_anden = hora_actual + tiempo
+        if horaPunta(llegada_anden):
+            frecuencia = datos_vecino["frecA"]
+        else:
+            frecuencia = datos_vecino["frecB"]
+        tiempo += espera(llegada_anden, frecuencia)
 
     return tiempo
 
 
-PENAL_TRANS = 1000   # 1 transbordo "pesa" mas que cualquier ruta -> minimiza transbordos
-PENAL_ACC = 1000     # entrar en una estacion no accesible "pesa" mucho
+PENAL_TRANS = 1067
+PENAL_ACC = 1067
  
-# NUEVO: coste que usa A* = tiempo real + penalizaciones
-def calcular_coste(estacion, destino, hora_punta=True, acc=False, evitar_trans=False):
+# coste que usa A* = tiempo real + penalizaciones
+def coste(estacion, destino, hora_actual, acc=False, evitar_trans=False):
 
-    coste = calcular_tiempo(estacion, destino, hora_punta)
+    coste = tiempo(estacion, destino, hora_actual)
 
     if evitar_trans and estaciones[estacion].vecinos[destino]["trans"] == 1:
         coste += PENAL_TRANS
 
-    if acc and not estaciones[destino].acc:
+    if acc and estaciones[estacion].vecinos[destino]["trans"] == 1 and not estaciones[destino].acc:
         coste += PENAL_ACC
 
     return coste
 
 
-def tiempo_real_ruta(ruta, hora_punta=True):
-    total = 0
-    for i in range(len(ruta) - 1):
-        a = ruta[i]
-        b = ruta[i + 1]
-        total += calcular_tiempo(a, b, hora_punta)
-    return total
-
-def contar_transbordos(ruta):
+def transbordos(ruta):
     total = 0
     for i in range(len(ruta) - 1):
         a = ruta[i]
@@ -134,15 +146,18 @@ def contar_transbordos(ruta):
         total += estaciones[a].vecinos[b]["trans"]
     return total
 
-def a_estrella(inicio, destino, hora_punta=True, acc=False, evitar_trans=False):
+def a_estrella(inicio, destino, hora_salida=800, acc=False, evitar_trans=False):
 
     if inicio not in estaciones or destino not in estaciones:
-        return None, float("inf")
+        return None, float("inf"), None
     
+    salida = minutos(hora_salida)
+
     pendientes = []
     heapq.heappush(pendientes, (calcular_heuristica(inicio, destino), inicio))
 
     tiempo_g = {inicio: 0}
+    hora_g = {inicio: salida}
     tiempo_f = {inicio: calcular_heuristica(inicio, destino)}
     anterior = {inicio: None}
     estaciones_visitadas = set()
@@ -152,29 +167,33 @@ def a_estrella(inicio, destino, hora_punta=True, acc=False, evitar_trans=False):
         tiempo_actual, estacion_actual = heapq.heappop(pendientes)
 
         if estacion_actual == destino:
+            llegada = hora_g[destino]
             ruta.append(estacion_actual)
             while anterior[estacion_actual] is not None:
                 estacion_actual = anterior[estacion_actual]
                 ruta.append(estacion_actual)
 
             ruta.reverse() 
-            return ruta, tiempo_real_ruta(ruta, hora_punta)
+            return ruta, llegada - salida, hhmm(llegada)
         else:
             if estacion_actual not in estaciones_visitadas:
                 estaciones_visitadas.add(estacion_actual)
 
                 for vecino in estaciones[estacion_actual].vecinos.items():
                     if vecino[0] not in estaciones_visitadas:
-                        tiempo_vecino = calcular_coste(estacion_actual, vecino[0], hora_punta, acc, evitar_trans)
+                        hora_actual = hora_g[estacion_actual]
+                        tiempo_real = tiempo(estacion_actual, vecino[0], hora_actual)
+                        tiempo_vecino = coste(estacion_actual, vecino[0], hora_actual, acc, evitar_trans)
                         nuevo_tiempo_g= tiempo_g[estacion_actual] + tiempo_vecino
 
                         if vecino[0] not in tiempo_g or nuevo_tiempo_g < tiempo_g[vecino[0]]:
                             tiempo_g[vecino[0]] = nuevo_tiempo_g
+                            hora_g[vecino[0]] = hora_actual + tiempo_real
                             anterior[vecino[0]] = estacion_actual
                             tiempo_f[vecino[0]] = nuevo_tiempo_g + calcular_heuristica(vecino[0], destino)
                             heapq.heappush(pendientes, (tiempo_f[vecino[0]], vecino[0])) #f(n) = g(n) + h(n)
 
-    return None, float("inf")
+    return None, float("inf"), None
 
     
 if __name__ == "__main__":
@@ -276,28 +295,27 @@ if __name__ == "__main__":
 
 # PRUEBAS
 
-ruta, tiempo = a_estrella("Talleres", "Exposicion")
+ruta, tiempo, llegada = a_estrella("Talleres", "Exposicion", 800)
 print("Ruta:", ruta)
-print("Tiempo:", tiempo)
+print("Tiempo:", tiempo, "| Llegada:", llegada)
 
-ruta, tiempo = a_estrella("Talleres", "Hospital Metropolitano")
+ruta, tiempo, llegada = a_estrella("Talleres", "Hospital Metropolitano", 800)
 print("Ruta:", ruta)
-print("Tiempo:", tiempo)
+print("Tiempo:", tiempo, "| Llegada:", llegada)
 
-ruta, tiempo = a_estrella("Felix U. Gomez_L1", "Felix U. Gomez_L3")
+ruta, tiempo, llegada = a_estrella("Felix U. Gomez_L1", "Felix U. Gomez_L3", 1530)
 print("Ruta:", ruta)
-print("Tiempo:", tiempo)
+print("Tiempo:", tiempo, "| Llegada:", llegada)
 
-ruta, tiempo = a_estrella("Talleres", "Sendero")
-
+ruta, tiempo, llegada = a_estrella("Talleres", "Sendero", 2330)
 print("Ruta:", ruta)
-print("Tiempo:", tiempo)
+print("Tiempo:", tiempo, "| Llegada:", llegada)
 
-ruta, tiempo = a_estrella("Talleres", "EstacionInventada")
+ruta, tiempo, llegada = a_estrella("Talleres", "EstacionInventada", 800)
 print("Ruta:", ruta)
-print("Tiempo:", tiempo)
+print("Tiempo:", tiempo, "| Llegada:", llegada)
 
-ruta, tiempo = a_estrella("Talleres", "Hospital Metropolitano", evitar_trans=True)
+ruta, tiempo, llegada = a_estrella("Talleres", "Hospital Metropolitano", 859, evitar_trans=True)
 print("Ruta:", ruta)
-print("Tiempo real:", tiempo)
-print("Transbordos:", contar_transbordos(ruta))
+print("Tiempo real:", tiempo, "| Llegada:", llegada)
+print("Transbordos:", transbordos(ruta))
