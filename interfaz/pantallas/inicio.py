@@ -7,7 +7,10 @@ from logica import direcciones, proximo_tren_min
 
 def crear(page, estado, ir_a):
     estaciones = cargar_estaciones()
-    por_id = {e["id"]: e for e in estaciones}
+    #Creamos un diccionario y para cada estación guardamos los datos con su propio id   
+    por_id = {}
+    for e in estaciones:
+        por_id[e["id"]] = e
 
     def mostrar_estacion(id_estacion):
         est = por_id[id_estacion]
@@ -30,14 +33,18 @@ def crear(page, estado, ir_a):
         options=[ft.dropdown.Option(key=e["id"], text=e["nombre"]) for e in estaciones],
         on_select=lambda ev: mostrar_estacion(ev.control.value))
 
+    #Simplificado la función 
+    # guardamos en e la estación 
+    # abrir recuerda el valor de id_estacion y al hacer click abre la información de la estación
     def carta(id_estacion):
         e = por_id[id_estacion]
+        def abrir (ev):
+            mostrar_estacion(id_estacion)
         return tarjeta(
             ft.Row([punto_linea(e["linea"]),
                     ft.Column([ft.Text(e["nombre"], size=13, weight=ft.FontWeight.W_600),
                                subtitulo(f"Línea {e['linea']}", 11)], spacing=0, expand=True)]),
-            on_click=lambda ev, i=id_estacion: mostrar_estacion(i), expand=True)
-
+            on_click=abrir, expand=True)
     filas = []
     favs = [f for f in estado.favoritos if f in por_id]
     if not favs:
