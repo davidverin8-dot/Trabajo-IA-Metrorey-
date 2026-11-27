@@ -1,37 +1,43 @@
-from pathlib import Path
-
-#HABRIA QUE CAMBIAR ESTO
-
 import flet as ft
 import tema
 from componentes import pantalla, tarjeta, punto_linea, subtitulo, ASSETS
 from datos import ESTADO_LINEAS, NOTICIA, MENSAJES
 
-
+# Construir tarjetas de estado para cada línea iterativo
 def crear(page, estado, ir_a):
-    lineas = [
-        tarjeta(ft.Row([
+    lineas = []
+    for n, texto in ESTADO_LINEAS.items():
+        lineas.append(tarjeta(ft.Row([
             punto_linea(n, 12),
-            ft.Column([ft.Text(f"Línea {n}", weight=ft.FontWeight.BOLD, size=13),
-                       subtitulo(texto, 12)], spacing=0, expand=True),
-        ]))
-        for n, texto in ESTADO_LINEAS.items()
-    ]
+            ft.Column([
+                ft.Text(f"Línea {n}", weight=ft.FontWeight.BOLD, size=13),
+                subtitulo(texto, 12),
+            ], spacing=0, expand=True),
+        ])))
 
     if (ASSETS / NOTICIA["imagen"]).exists():
         imagen = ft.Image(src=NOTICIA["imagen"], height=130, border_radius=8)
     else:
-        imagen = ft.Container(content=ft.Icon(ft.Icons.TRAIN, size=48, color=tema.P.gris),
-                              height=130, bgcolor=tema.P.borde, border_radius=8,
-                              alignment=ft.Alignment.CENTER)
+        imagen = ft.Container(
+            content=ft.Icon(ft.Icons.TRAIN, size=48, color=tema.P.gris),
+            height=130,
+            bgcolor=tema.P.borde,
+            border_radius=8,
+            alignment=ft.Alignment.CENTER,
+        )
 
-    detalle = ft.Column(
-        [tarjeta(ft.Text(m, size=13)) for m in MENSAJES], spacing=8, visible=False)
+    tarjetas_msg = []
+    for m in MENSAJES:
+        tarjetas_msg.append(tarjeta(ft.Text(m, size=13)))
+    detalle = ft.Column(tarjetas_msg, spacing=8, visible=False)
     texto_ver = ft.Text("Ver más >", size=13, weight=ft.FontWeight.W_600)
 
     def alternar(ev):
         detalle.visible = not detalle.visible
-        texto_ver.value = "Ver menos" if detalle.visible else "Ver más >"
+        if detalle.visible: 
+            texto_ver.value = "Ver menos"
+        else: 
+            texto_ver.value ="Ver más >"
         page.update()
 
     noticia = tarjeta(ft.Column([
