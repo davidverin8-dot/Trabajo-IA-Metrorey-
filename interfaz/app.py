@@ -48,7 +48,7 @@ def main(page: ft.Page):
 
     def aplicar_tema(oscuro):
         estado.oscuro = oscuro
-        tema.usar(oscuro)
+        tema.colorUsado(oscuro)
         page.theme_mode = ft.ThemeMode.DARK if oscuro else ft.ThemeMode.LIGHT
         page.bgcolor = tema.P.fondo
         pintar_barra()

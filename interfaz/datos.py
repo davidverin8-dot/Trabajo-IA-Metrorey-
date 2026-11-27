@@ -3,7 +3,6 @@ from datos_csv import cargar_estaciones
 # Estaciones favoritas que salen en Inicio (ids).
 FAVORITOS_INICIALES = []
 
-# Hay que cambiar esto por datos reales
 ESTADO_LINEAS = {
     1: "Funcionando con normalidad",
     2: "Retrasos de hasta 5 minutos",
