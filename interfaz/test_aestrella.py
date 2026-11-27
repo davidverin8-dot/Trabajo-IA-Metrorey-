@@ -1,5 +1,6 @@
 """Comprueba NUESTRO busca_ruta"""
 from datos import cargar_estaciones
+from motor import calcular_heuristica
 from motor import buscar_ruta
 
 
@@ -16,7 +17,7 @@ ids = [e["id"] for e in cargar_estaciones()]
 origen, destino = ids[0], ids[-1]
 
 ("aqui hay que meter funcion calcular heuristica")
-r = calcular_heuristica(origen, destino, {"evitar_transbordos": False, "accesible": False})
+r = calcular_heuristica(origen, destino)
 comprobar(r)
 assert r["camino"][0] == origen and r["camino"][-1] == destino, \
     "el camino debe empezar en el origen y acabar en el destino"

@@ -1,83 +1,83 @@
-Linea;Origen;Destino;TiempoTramoMin;EsTransbordo;PenalizacionTransbordo;Frecuencia;
-Linea_1;Talleres_L1;San_Bernabe_L1;4;NO;0;4-5 min de 6:00 - 9:30 y 17:00 - 21:00, resto 10-15 min;
-Linea_1;San_Bernabe_L1;Talleres_L1;4;NO;0;4-5 min de 6:00 - 9:30 y 17:00 - 21:00, resto 10-15 min;
-Linea_1;San_Bernabe_L1;Unidad_Modelo_L1;4;NO;0;4-5 min de 6:00 - 9:30 y 17:00 - 21:00, resto 10-15 min;
-Linea_1;Unidad_Modelo_L1;San_Bernabe_L1;4;NO;0;4-5 min de 6:00 - 9:30 y 17:00 - 21:00, resto 10-15 min;
-Linea_1;Unidad_Modelo_L1;Aztlan_L1;4;NO;0;4-5 min de 6:00 - 9:30 y 17:00 - 21:00, resto 10-15 min;
-Linea_1;Aztlan_L1;Unidad_Modelo_L1;4;NO;0;4-5 min de 6:00 - 9:30 y 17:00 - 21:00, resto 10-15 min;
-Linea_1;Aztlan_L1;Penitenciaria_L1;4;NO;0;4-5 min de 6:00 - 9:30 y 17:00 - 21:00, resto 10-15 min;
-Linea_1;Penitenciaria_L1;Aztlan_L1;4;NO;0;4-5 min de 6:00 - 9:30 y 17:00 - 21:00, resto 10-15 min;
-Linea_1;Penitenciaria_L1;Alfonso_Reyes_L1;4;NO;0;4-5 min de 6:00 - 9:30 y 17:00 - 21:00, resto 10-15 min;
-Linea_1;Alfonso_Reyes_L1;Penitenciaria_L1;4;NO;0;4-5 min de 6:00 - 9:30 y 17:00 - 21:00, resto 10-15 min;
-Linea_1;Alfonso_Reyes_L1;Mitras_L1;4;NO;0;4-5 min de 6:00 - 9:30 y 17:00 - 21:00, resto 10-15 min;
-Linea_1;Mitras_L1;Alfonso_Reyes_L1;4;NO;0;4-5 min de 6:00 - 9:30 y 17:00 - 21:00, resto 10-15 min;
-Linea_1;Mitras_L1;Simon_Bolivar_L1;4;NO;0;4-5 min de 6:00 - 9:30 y 17:00 - 21:00, resto 10-15 min;
-Linea_1;Simon_Bolivar_L1;Mitras_L1;4;NO;0;4-5 min de 6:00 - 9:30 y 17:00 - 21:00, resto 10-15 min;
-Linea_1;Simon_Bolivar_L1;Hospital_L1;4;NO;0;4-5 min de 6:00 - 9:30 y 17:00 - 21:00, resto 10-15 min;
-Linea_1;Hospital_L1;Simon_Bolivar_L1;4;NO;0;4-5 min de 6:00 - 9:30 y 17:00 - 21:00, resto 10-15 min;
-Linea_1;Hospital_L1;Edison_L1;4;NO;0;4-5 min de 6:00 - 9:30 y 17:00 - 21:00, resto 10-15 min;
-Linea_1;Edison_L1;Hospital_L1;4;NO;0;4-5 min de 6:00 - 9:30 y 17:00 - 21:00, resto 10-15 min;
-Linea_1;Edison_L1;Central_L1;4;NO;0;4-5 min de 6:00 - 9:30 y 17:00 - 21:00, resto 10-15 min;
-Linea_1;Central_L1;Edison_L1;4;NO;0;4-5 min de 6:00 - 9:30 y 17:00 - 21:00, resto 10-15 min;
-Linea_1;Central_L1;Cuauhtemoc_L1;4;NO;0;4-5 min de 6:00 - 9:30 y 17:00 - 21:00, resto 10-15 min;
-Linea_1;Cuauhtemoc_L1;Central_L1;4;NO;0;4-5 min de 6:00 - 9:30 y 17:00 - 21:00, resto 10-15 min;
-Linea_1;Cuauhtemoc_L1;Cuauhtemoc_L2;0;SI;3 min;Transbordo Línea 1 <-> Línea 2;
-Linea_2;Cuauhtemoc_L2;Cuauhtemoc_L1;0;SI;3 min;Transbordo Línea 2 <-> Línea 1;
-Linea_1;Cuauhtemoc_L1;Del_Golfo_L1;4;NO;0;4-5 min de 6:00 - 9:30 y 17:00 - 21:00, resto 10-15 min;
-Linea_1;Del_Golfo_L1;Cuauhtemoc_L1;4;NO;0;4-5 min de 6:00 - 9:30 y 17:00 - 21:00, resto 10-15 min;
-Linea_1;Del_Golfo_L1;Felix_U_Gomez_L1;4;NO;0;4-5 min de 6:00 - 9:30 y 17:00 - 21:00, resto 10-15 min;
-Linea_1;Felix_U_Gomez_L1;Del_Golfo_L1;4;NO;0;4-5 min de 6:00 - 9:30 y 17:00 - 21:00, resto 10-15 min;
-Linea_1;Felix_U_Gomez_L1;Felix_U_Gomez_L3;0;SI;2 min;Transbordo Línea 1 <-> Línea 3;
-Linea_3;Felix_U_Gomez_L3;Felix_U_Gomez_L1;0;SI;2 min;Transbordo Línea 3 <-> Línea 1;
-Linea_1;Felix_U_Gomez_L1;Parque_Fundidora_L1;4;NO;0;4-5 min de 6:00 - 9:30 y 17:00 - 21:00, resto 10-15 min;
-Linea_1;Parque_Fundidora_L1;Felix_U_Gomez_L1;4;NO;0;4-5 min de 6:00 - 9:30 y 17:00 - 21:00, resto 10-15 min;
-Linea_1;Parque_Fundidora_L1;Y_Griega_L1;4;NO;0;4-5 min de 6:00 - 9:30 y 17:00 - 21:00, resto 10-15 min;
-Linea_1;Y_Griega_L1;Parque_Fundidora_L1;4;NO;0;4-5 min de 6:00 - 9:30 y 17:00 - 21:00, resto 10-15 min;
-Linea_1;Y_Griega_L1;Eloy_Cavazos_L1;4;NO;0;4-5 min de 6:00 - 9:30 y 17:00 - 21:00, resto 10-15 min;
-Linea_1;Eloy_Cavazos_L1;Y_Griega_L1;4;NO;0;4-5 min de 6:00 - 9:30 y 17:00 - 21:00, resto 10-15 min;
-Linea_1;Eloy_Cavazos_L1;Lerdo_de_Tejada_L1;4;NO;0;4-5 min de 6:00 - 9:30 y 17:00 - 21:00, resto 10-15 min;
-Linea_1;Lerdo_de_Tejada_L1;Eloy_Cavazos_L1;4;NO;0;4-5 min de 6:00 - 9:30 y 17:00 - 21:00, resto 10-15 min;
-Linea_1;Lerdo_de_Tejada_L1;Exposicion_L1;4;NO;0;4-5 min de 6:00 - 9:30 y 17:00 - 21:00, resto 10-15 min;
-Linea_1;Exposicion_L1;Lerdo_de_Tejada_L1;4;NO;0;4-5 min de 6:00 - 9:30 y 17:00 - 21:00, resto 10-15 min;
-Linea_2;Sendero_L2;Santiago_Tapia_L2;4;NO;0;Horas pico como línea 1, resto 10-15 min;
-Linea_2;Santiago_Tapia_L2;Sendero_L2;4;NO;0;Horas pico como línea 1, resto 10-15 min;
-Linea_2;Santiago_Tapia_L2;San_Nicolas_L2;4;NO;0;Horas pico como línea 1, resto 10-15 min;
-Linea_2;San_Nicolas_L2;Santiago_Tapia_L2;4;NO;0;Horas pico como línea 1, resto 10-15 min;
-Linea_2;San_Nicolas_L2;Anahuac_L2;4;NO;0;Horas pico como línea 1, resto 10-15 min;
-Linea_2;Anahuac_L2;San_Nicolas_L2;4;NO;0;Horas pico como línea 1, resto 10-15 min;
-Linea_2;Anahuac_L2;Universidad_L2;4;NO;0;Horas pico como línea 1, resto 10-15 min;
-Linea_2;Universidad_L2;Anahuac_L2;4;NO;0;Horas pico como línea 1, resto 10-15 min;
-Linea_2;Universidad_L2;Ninos_Heroes_L2;4;NO;0;Horas pico como línea 1, resto 10-15 min;
-Linea_2;Ninos_Heroes_L2;Universidad_L2;4;NO;0;Horas pico como línea 1, resto 10-15 min;
-Linea_2;Ninos_Heroes_L2;Regina_L2;4;NO;0;Horas pico como línea 1, resto 10-15 min;
-Linea_2;Regina_L2;Ninos_Heroes_L2;4;NO;0;Horas pico como línea 1, resto 10-15 min;
-Linea_2;Regina_L2;General_Anaya_L2;4;NO;0;Horas pico como línea 1, resto 10-15 min;
-Linea_2;General_Anaya_L2;Regina_L2;4;NO;0;Horas pico como línea 1, resto 10-15 min;
-Linea_2;General_Anaya_L2;Cuauhtemoc_L2;4;NO;0;Horas pico como línea 1, resto 10-15 min;
-Linea_2;Cuauhtemoc_L2;General_Anaya_L2;4;NO;0;Horas pico como línea 1, resto 10-15 min;
-Linea_2;Cuauhtemoc_L2;Alameda_L2;4;NO;0;Horas pico como línea 1, resto 10-15 min;
-Linea_2;Alameda_L2;Cuauhtemoc_L2;4;NO;0;Horas pico como línea 1, resto 10-15 min;
-Linea_2;Alameda_L2;Fundadores_L2;4;NO;0;Horas pico como línea 1, resto 10-15 min;
-Linea_2;Fundadores_L2;Alameda_L2;4;NO;0;Horas pico como línea 1, resto 10-15 min;
-Linea_2;Fundadores_L2;Padre_Mier_L2;4;NO;0;Horas pico como línea 1, resto 10-15 min;
-Linea_2;Padre_Mier_L2;Fundadores_L2;4;NO;0;Horas pico como línea 1, resto 10-15 min;
-Linea_2;Padre_Mier_L2;General_I_Zaragoza_L2;4;NO;0;Horas pico como línea 1, resto 10-15 min;
-Linea_2;General_I_Zaragoza_L2;Padre_Mier_L2;4;NO;0;Horas pico como línea 1, resto 10-15 min;
-Linea_2;General_I_Zaragoza_L2;General_I_Zaragoza_L3;0;SI;0 min;Transbordo Línea 2 <-> Línea 3;
-Linea_3;General_I_Zaragoza_L3;General_I_Zaragoza_L2;0;SI;0 min;Transbordo Línea 3 <-> Línea 2;
-Linea_3;General_I_Zaragoza_L3;Santa_Lucia_L3;4;NO;0;10-15 min;
-Linea_3;Santa_Lucia_L3;General_I_Zaragoza_L3;4;NO;0;10-15 min;
-Linea_3;Santa_Lucia_L3;Colonia_Obrera_L3;4;NO;0;10-15 min;
-Linea_3;Colonia_Obrera_L3;Santa_Lucia_L3;4;NO;0;10-15 min;
-Linea_3;Colonia_Obrera_L3;Felix_U_Gomez_L3;4;NO;0;10-15 min;
-Linea_3;Felix_U_Gomez_L3;Colonia_Obrera_L3;4;NO;0;10-15 min;
-Linea_3;Felix_U_Gomez_L3;Metalurgicos_L3;4;NO;0;10-15 min;
-Linea_3;Metalurgicos_L3;Felix_U_Gomez_L3;4;NO;0;10-15 min;
-Linea_3;Metalurgicos_L3;Colonia_Moderna_L3;4;NO;0;10-15 min;
-Linea_3;Colonia_Moderna_L3;Metalurgicos_L3;4;NO;0;10-15 min;
-Linea_3;Colonia_Moderna_L3;Ruiz_Cortines_L3;4;NO;0;10-15 min;
-Linea_3;Ruiz_Cortines_L3;Colonia_Moderna_L3;4;NO;0;10-15 min;
-Linea_3;Ruiz_Cortines_L3;Los_Angeles_L3;4;NO;0;10-15 min;
-Linea_3;Los_Angeles_L3;Ruiz_Cortines_L3;4;NO;0;10-15 min;
-Linea_3;Los_Angeles_L3;Hospital_Metropolitano_L3;4;NO;0;10-15 min;
-Linea_3;Hospital_Metropolitano_L3;Los_Angeles_L3;4;NO;0;10-15 min;
+linea;origen;destino;tiempotramo
+linea_1;talleres;san_bernabe;4
+linea_1;san_bernabe;talleres;4
+linea_1;san_bernabe;unidad_modelo;4
+linea_1;unidad_modelo;san_bernabe;4
+linea_1;unidad_modelo;aztlan;4
+linea_1;aztlan;unidad_modelo;4
+linea_1;aztlan;penitenciaria;4
+linea_1;penitenciaria;aztlan;4
+linea_1;penitenciaria;alfonso_reyes;4
+linea_1;alfonso_reyes;penitenciaria;4
+linea_1;alfonso_reyes;mitras;4
+linea_1;mitras;alfonso_reyes;4
+linea_1;mitras;simon_bolivar;4
+linea_1;simon_bolivar;mitras;4
+linea_1;simon_bolivar;hospital;4
+linea_1;hospital;simon_bolivar;4
+linea_1;hospital;edison;4
+linea_1;edison;hospital;4
+linea_1;edison;central;4
+linea_1;central;edison;4
+linea_1;central;cuauhtemoc_l1;4
+linea_1;cuauhtemoc_l1;central;4
+linea_1;cuauhtemoc_l1;cuauhtemoc_l2;3
+linea_2;cuauhtemoc_l2;cuauhtemoc_l1;3
+linea_1;cuauhtemoc_l1;del_golfo;4
+linea_1;del_golfo;cuauhtemoc_l1;4
+linea_1;del_golfo;felix_u_gomez_l1;4
+linea_1;felix_u_gomez_l1;del_golfo;4
+linea_1;felix_u_gomez_l1;felix_u_gomez_l3;2
+linea_3;felix_u_gomez_l3;felix_u_gomez_l1;2
+linea_1;felix_u_gomez_l1;parque_fundidora;4
+linea_1;parque_fundidora;felix_u_gomez_l1;4
+linea_1;parque_fundidora;y_griega;4
+linea_1;y_griega;parque_fundidora;4
+linea_1;y_griega;eloy_cavazos;4
+linea_1;eloy_cavazos;y_griega;4
+linea_1;eloy_cavazos;lerdo_de_tejada;4
+linea_1;lerdo_de_tejada;eloy_cavazos;4
+linea_1;lerdo_de_tejada;exposicion;4
+linea_1;exposicion;lerdo_de_tejada;4
+linea_2;sendero;santiago_tapia;4
+linea_2;santiago_tapia;sendero;4
+linea_2;santiago_tapia;san_nicolas;4
+linea_2;san_nicolas;santiago_tapia;4
+linea_2;san_nicolas;anahauc;4
+linea_2;anahauc;san_nicolas;4
+linea_2;anahauc;universidad;4
+linea_2;universidad;anahauc;4
+linea_2;universidad;ninos_heroes;4
+linea_2;ninos_heroes;universidad;4
+linea_2;ninos_heroes;regina;4
+linea_2;regina;ninos_heroes;4
+linea_2;regina;general_anaya;4
+linea_2;general_anaya;regina;4
+linea_2;general_anaya;cuauhtemoc_l2;4
+linea_2;cuauhtemoc_l2;general_anaya;4
+linea_2;cuauhtemoc_l2;alameda;4
+linea_2;alameda;cuauhtemoc_l2;4
+linea_2;alameda;fundadores;4
+linea_2;fundadores;alameda;4
+linea_2;fundadores;padre_mier;4
+linea_2;padre_mier;fundadores;4
+linea_2;padre_mier;general_i_zaragoza_l2;4
+linea_2;general_i_zaragoza_l2;padre_mier;4
+linea_2;general_i_zaragoza_l2;general_i_zaragoza_l3;0
+linea_3;general_i_zaragoza_l3;general_i_zaragoza_l2;0
+linea_3;general_i_zaragoza_l3;santa_lucia;4
+linea_3;santa_lucia;general_i_zaragoza_l3;4
+linea_3;santa_lucia;colonia_obrera;4
+linea_3;colonia_obrera;santa_lucia;4
+linea_3;colonia_obrera;felix_u_gomez_l3;4
+linea_3;felix_u_gomez_l3;colonia_obrera;4
+linea_3;felix_u_gomez_l3;metalurgicos;4
+linea_3;metalurgicos;felix_u_gomez_l3;4
+linea_3;metalurgicos;colonia_moderna;4
+linea_3;colonia_moderna;metalurgicos;4
+linea_3;colonia_moderna;ruiz_cortines;4
+linea_3;ruiz_cortines;colonia_moderna;4
+linea_3;ruiz_cortines;los_angeles;4
+linea_3;los_angeles;ruiz_cortines;4
+linea_3;los_angeles;hospital_metropolitano;4
+linea_3;hospital_metropolitano;los_angeles;4

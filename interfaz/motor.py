@@ -1,14 +1,191 @@
 # ESTO HAY QUE CAMBIARLO POR NUESTRO ALGORITMO
 from datos_csv import cargar_estaciones
+from datos_csv import cargar_tiempos
+import heapq
+import math
+
+def cargar_red_desde_csv():
+    estaciones.clear()
+    for est in cargar_estaciones():
+        addEst(est["id"], est["linea"], est["lat"], est["lon"])
+    for tramo in cargar_tiempos():
+        if tramo["origen"] in estaciones and tramo["destino"] in estaciones:
+            estaciones[tramo["origen"]].addVecino(estaciones[tramo["destino"]], tramo["tiempo_tramo"])
+
+class Estacion:
+    
+    def __init__(self, nombre, linea, lat, long, acc=True):
+        self.nombre = nombre
+        self.linea = linea
+        self.lat = lat
+        self.long = long
+        self.acc = acc
+        self.vecinos = {}
+        
+    
+    def addVecino(self, estacion, tiempo):
+        
+        trans = 1 if self.linea != estacion.linea else 0
+            
+        frecA = 5 if estacion.linea != 3 else 10
+        
+        self.vecinos[estacion.nombre] = {"tiempo" : tiempo, "trans" : trans, "frecA": frecA, "frecB" : 10 }
+        
+estaciones = {}
+
+def addEst(nombre, linea, lat, long, acc=True):
+    estaciones[nombre] = Estacion(nombre, linea, lat, long, acc)
+        
+    
+def vecinos(id1, id2, t):
+    est1 = estaciones[id1]
+    est2 = estaciones[id2]
+    
+    est1.addVecino(est2, t)
+    est2.addVecino(est1, t)
+
+def calcular_heuristica(estacion, destino):
+     
+     estacion_actual = estaciones[estacion]
+     estacion_destino = estaciones[destino]
+     VMedia = 30  #KM/H (18,64 millas por hora)https://metromonterrey.com/
+     R = 6371  # Radio de la Tierra 
+
+    #Aplico la fórmula de Haversine para calcular distancia recta entre 2 estaciones(estan en cordenadas)
+     dist_x = math.radians(estacion_actual.long - estacion_destino.long)
+     dist_y = math.radians(estacion_actual.lat - estacion_destino.lat)
+
+     distancia_recto = 2*R*math.asin(math.sqrt(math.sin(dist_y/2)**2+math.cos(math.radians(estacion_actual.lat))*math.cos(math.radians(estacion_destino.lat))*math.sin(dist_x/2)**2))
+
+     tiempo_estimado = distancia_recto / (VMedia / 60)  # km/min
+
+     return tiempo_estimado
 
 
-def buscar_ruta(origen, destino, preferencias=None):
-    ids = [e["id"] for e in cargar_estaciones()]
-    i, j = ids.index(origen), ids.index(destino)
-    camino = ids[i:j + 1] if i <= j else ids[j:i + 1][::-1]
+def minutos(hhmm):
+    return (hhmm // 100) * 60 + hhmm % 100
+
+def hhmm(minutos):
+    minutos = int(minutos) % 1440
+    return (minutos // 60) * 100 + minutos % 60
+
+def horaPunta(minutos):
+    m = minutos % 1440
+    return 360 <= m <= 570 or 1020 <= m <= 1260
+
+def espera(llegada, frec):
+    if(llegada % frec == 0):
+        return 0
+    else:
+        return frec - (llegada % frec)
+
+
+#funcion g(n),aqui sierra haremos los cambios extra de tiempo
+#Ya hecho, la hora se recibe en minutos.
+def tiempo(estacion, destino, hora_actual):
+
+    datos_vecino = estaciones[estacion].vecinos[destino]
+    tiempo = datos_vecino["tiempo"]
+
+    if datos_vecino["trans"] == 1:
+        llegada_anden = hora_actual + tiempo
+        if horaPunta(llegada_anden):
+            frecuencia = datos_vecino["frecA"]
+        else:
+            frecuencia = datos_vecino["frecB"]
+        tiempo += espera(llegada_anden, frecuencia)
+
+    return tiempo
+
+
+PENAL_TRANS = 1067
+PENAL_ACC = 1067
+ 
+# coste que usa A* = tiempo real + penalizaciones
+def coste(estacion, destino, hora_actual, acc, evitar_trans):
+
+    coste = tiempo(estacion, destino, hora_actual)
+
+    if evitar_trans and estaciones[estacion].vecinos[destino]["trans"] == 1:
+        coste += PENAL_TRANS
+
+    if acc and estaciones[estacion].vecinos[destino]["trans"] == 1 and not estaciones[destino].acc:
+        coste += PENAL_ACC
+
+    return coste
+
+def transbordos(ruta):
+    total = 0
+    for i in range(len(ruta) - 1):
+        a = ruta[i]
+        b = ruta[i + 1]
+        total += estaciones[a].vecinos[b]["trans"]
+    return total
+
+def a_estrella(inicio, destino, hora_salida, acc=False, evitar_trans=False):
+
+    if inicio not in estaciones or destino not in estaciones:
+        return None, float("inf"), None
+    
+    salida = minutos(hora_salida)
+
+    pendientes = []
+    heapq.heappush(pendientes, (calcular_heuristica(inicio, destino), inicio))
+
+    tiempo_g = {inicio: 0}
+    hora_g = {inicio: salida}
+    tiempo_f = {inicio: calcular_heuristica(inicio, destino)}
+    anterior = {inicio: None}
+    estaciones_visitadas = set()
+    ruta = []
+
+    while pendientes:
+        tiempo_actual, estacion_actual = heapq.heappop(pendientes)
+
+        if estacion_actual == destino:
+            llegada = hora_g[destino]
+            ruta.append(estacion_actual)
+            while anterior[estacion_actual] is not None:
+                estacion_actual = anterior[estacion_actual]
+                ruta.append(estacion_actual)
+
+            ruta.reverse() 
+            return ruta, llegada - salida, hhmm(llegada)
+        else:
+            if estacion_actual not in estaciones_visitadas:
+                estaciones_visitadas.add(estacion_actual)
+
+                for vecino in estaciones[estacion_actual].vecinos.items():
+                    if vecino[0] not in estaciones_visitadas:
+                        hora_actual = hora_g[estacion_actual]
+                        tiempo_real = tiempo(estacion_actual, vecino[0], hora_actual)
+                        tiempo_vecino = coste(estacion_actual, vecino[0], hora_actual, acc, evitar_trans)
+                        nuevo_tiempo_g= tiempo_g[estacion_actual] + tiempo_vecino
+
+                        if vecino[0] not in tiempo_g or nuevo_tiempo_g < tiempo_g[vecino[0]]:
+                            tiempo_g[vecino[0]] = nuevo_tiempo_g
+                            hora_g[vecino[0]] = hora_actual + tiempo_real
+                            anterior[vecino[0]] = estacion_actual
+                            tiempo_f[vecino[0]] = nuevo_tiempo_g + calcular_heuristica(vecino[0], destino)
+                            heapq.heappush(pendientes, (tiempo_f[vecino[0]], vecino[0])) #f(n) = g(n) + h(n)
+
+    return None, float("inf"), None
+          
+def buscar_ruta(origen, destino, acc=False, evitar_trans=False, hora_salida=800):
+    
+    cargar_red_desde_csv()
+
+    camino, coste_total, llegada = a_estrella(
+        origen,
+        destino,
+        hora_salida=hora_salida,
+        acc=acc,
+        evitar_trans=evitar_trans,
+    )
+
     return {
         "camino": camino,
-        "coste_total": 18.5,
-        "n_transbordos": 1,
-        "detalle_tramos": [],
+        "coste_total": coste_total,
+        "hora_llegada": llegada,
+        "n_transbordos": transbordos(camino)
     }
