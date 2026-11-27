@@ -11,10 +11,11 @@ ESTADO_LINEAS = {
 }
 NOTICIA = {
     "titulo": "Cambios de horario por las fiestas de fin de año",
-    "imagen": "metro.jpg",   # opcional: ponla en la carpeta assets
+    "mensaje": "Apertura a las 04:45 y cierre a las 23:00",
+    "imagen": "metro.jpg",  #imagen que va a aparecer en la pantalla de avisos en la tarjeta esa con el listado
 }
 MENSAJES = [
-    "Servicio reducido en la Línea 2 durante la tarde.",
-    "Ascensor de una estación fuera de servicio.",
-    "Obras de mantenimiento en la Línea 3 el fin de semana.",
+    "Retrasos en Linea 1 por trenes detenidos",
+    "Parado el servicio de Linea 3 en la estacion Felix U. Gomez",
+    "Activa el incentivo de 225 pesos en tu tarjeta MeMuevo",
 ]

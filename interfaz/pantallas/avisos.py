@@ -42,7 +42,7 @@ def crear(page, estado, ir_a):
 
     noticia = tarjeta(ft.Column([
         imagen,
-        ft.Text(NOTICIA["titulo"], size=13),
+        ft.Text(NOTICIA["titulo"], size=13), ft.Text(NOTICIA["mensaje"], size=12),
         ft.Container(content=texto_ver, on_click=alternar, alignment=ft.Alignment.CENTER_RIGHT),
     ], spacing=8))
 
