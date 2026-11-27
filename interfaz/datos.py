@@ -11,7 +11,7 @@ ESTADO_LINEAS = {
 }
 NOTICIA = {
     "titulo": "Cambios de horario por las fiestas de fin de año",
-    "imagen": "noticia.jpg",   # opcional: ponla en la carpeta assets
+    "imagen": "metro.jpg",   # opcional: ponla en la carpeta assets
 }
 MENSAJES = [
     "Servicio reducido en la Línea 2 durante la tarde.",
