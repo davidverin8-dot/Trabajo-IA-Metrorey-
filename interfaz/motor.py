@@ -7,14 +7,14 @@ import math
 def cargar_red_desde_csv():
     estaciones.clear()
     for est in cargar_estaciones():
-        addEst(est["id"], est["linea"], est["lat"], est["lon"])
+        addEst(est["id"], est["linea"], est["lat"], est["lon"], est["acc"])
     for tramo in cargar_tiempos():
         if tramo["origen"] in estaciones and tramo["destino"] in estaciones:
             estaciones[tramo["origen"]].addVecino(estaciones[tramo["destino"]], tramo["tiempo_tramo"])
 
 class Estacion:
     
-    def __init__(self, nombre, linea, lat, long, acc=True):
+    def __init__(self, nombre, linea, lat, long, acc):
         self.nombre = nombre
         self.linea = linea
         self.lat = lat
@@ -27,22 +27,14 @@ class Estacion:
         
         trans = 1 if self.linea != estacion.linea else 0
             
-        frecA = 5 if estacion.linea != 3 else 10
+        frecA = 5 if estacion.linea != 3 else 12
         
-        self.vecinos[estacion.nombre] = {"tiempo" : tiempo, "trans" : trans, "frecA": frecA, "frecB" : 10 }
+        self.vecinos[estacion.nombre] = {"tiempo" : tiempo, "trans" : trans, "frecA": frecA, "frecB" : 12 }
         
 estaciones = {}
 
-def addEst(nombre, linea, lat, long, acc=True):
+def addEst(nombre, linea, lat, long, acc):
     estaciones[nombre] = Estacion(nombre, linea, lat, long, acc)
-        
-    
-def vecinos(id1, id2, t):
-    est1 = estaciones[id1]
-    est2 = estaciones[id2]
-    
-    est1.addVecino(est2, t)
-    est2.addVecino(est1, t)
 
 def calcular_heuristica(estacion, destino):
      
@@ -122,12 +114,22 @@ def transbordos(ruta):
         total += estaciones[a].vecinos[b]["trans"]
     return total
 
-def a_estrella(inicio, destino, hora_salida, acc=False, evitar_trans=False):
+
+def a_estrella(inicio, destino, hora_salida, acc, evitar_trans):
 
     if inicio not in estaciones or destino not in estaciones:
         return None, float("inf"), None
-    
-    salida = minutos(hora_salida)
+
+    minP = minutos(hora_salida)
+
+    frecA = 5 if estaciones[inicio].linea != 3 else 12
+
+    if(horaPunta(minP)):
+     salida = minP + espera(minP, frecA)
+    else:
+     salida = minP + espera(minP, 12)
+
+    esperaIV = salida - minP
 
     pendientes = []
     heapq.heappush(pendientes, (calcular_heuristica(inicio, destino), inicio))
@@ -150,7 +152,7 @@ def a_estrella(inicio, destino, hora_salida, acc=False, evitar_trans=False):
                 ruta.append(estacion_actual)
 
             ruta.reverse() 
-            return ruta, llegada - salida, hhmm(llegada)
+            return ruta, (llegada - salida) + esperaIV, hhmm(llegada)
         else:
             if estacion_actual not in estaciones_visitadas:
                 estaciones_visitadas.add(estacion_actual)
@@ -169,19 +171,13 @@ def a_estrella(inicio, destino, hora_salida, acc=False, evitar_trans=False):
                             tiempo_f[vecino[0]] = nuevo_tiempo_g + calcular_heuristica(vecino[0], destino)
                             heapq.heappush(pendientes, (tiempo_f[vecino[0]], vecino[0])) #f(n) = g(n) + h(n)
 
-    return None, float("inf"), None
+    return None, -1, None
           
-def buscar_ruta(origen, destino, acc=False, evitar_trans=False, hora_salida=800):
+def buscar_ruta(origen, destino, acc, evitar_trans, hora_salida):
     
     cargar_red_desde_csv()
 
-    camino, coste_total, llegada = a_estrella(
-        origen,
-        destino,
-        hora_salida=hora_salida,
-        acc=acc,
-        evitar_trans=evitar_trans,
-    )
+    camino, coste_total, llegada = a_estrella(origen, destino, hora_salida, acc, evitar_trans)
 
     return {
         "camino": camino,

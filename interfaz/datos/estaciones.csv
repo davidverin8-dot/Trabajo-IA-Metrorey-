@@ -1,42 +1,42 @@
-id;nombre;lat;lon;linea
-talleres;Talleres;25.759355;-100.368393;1
-san_bernabe;San Bernabé;25.748719;-100.361675;1
-unidad_modelo;Unidad Modelo;25.742040;-100.355094;1
-aztlan;Aztlán;25.732297;-100.347268;1
-penitenciaria;Penitenciaría;25.723533;-100.342516;1
-alfonso_reyes;Alfonso Reyes;25.715498;-100.342514;1
-mitras;Mitras;25.706174;-100.342464;1
-simon_bolivar;Simón Bolívar;25.698897;-100.343187;1
-hospital;Hospital;25.692020;-100.344120;1
-edison;Edison;25.687125;-100.333678;1
-central;Central;25.687160;-100.325496;1
-cuauhtemoc_l1;Cuauhtémoc;25.686281;-100.316900;1
-del_golfo;Del Golfo;25.685200;-100.306509;1
-felix_u_gomez_l1;Félix U. Gómez;25.684216;-100.296864;1
-parque_fundidora;Parque Fundidora;25.674455;-100.290038;1
-y_griega;Y Griega;25.683656;-100.279445;1
-eloy_cavazos;Eloy Cavazos;25.680205;-100.264249;1
-lerdo_de_tejada;Lerdo de Tejada;25.679915;-100.252222;1
-exposicion;Exposición;25.679582;-100.245440;1
-sendero;Sendero;25.768645;-100.292879;2
-santiago_tapia;Santiago Tapia;25.759539;-100.295639;2
-san_nicolas;San Nicolás;25.753194;-100.297977;2
-anahauc;Anáhuac;25.740008;-100.302608;2
-universidad;Universidad;25.725119;-100.308084;2
-ninos_heroes;Niños Héroes;25.716642;-100.311093;2
-regina;Regina;25.707946;-100.314066;2
-general_anaya;General Anaya;25.696498;-100.316882;2
-cuauhtemoc_l2;Cuauhtémoc;25.686281;-100.316900;2
-alameda;Alameda;25.677052;-100.318315;2
-fundadores;Fundadores;25.672275;-100.318797;2
-padre_mier;Padre Mier;25.668639;-100.315459;2
-general_i_zaragoza_l2;General I. Zaragoza;25.667652;-100.309730;2
-general_i_zaragoza_l3;General I. Zaragoza;25.667652;-100.309730;3
-santa_lucia;Santa Lucía;25.670591;-100.298764;3
-colonia_obrera;Colonia Obrera;25.677896;-100.297725;3
-felix_u_gomez_l3;Félix U. Gómez;25.684216;-100.296864;3
-metalurgicos;Metalúrgicos;25.689994;-100.296118;3
-colonia_moderna;Colonia Moderna;25.700281;-100.292861;3
-ruiz_cortines;Ruiz Cortines;25.703217;-100.288793;3
-los_angeles;Los Ángeles;25.707192;-100.283171;3
-hospital_metropolitano;Hospital Metropolitano;25.713962;-100.273345;3
+id;nombre;lat;lon;linea;ascensor
+talleres;Talleres;25.759355;-100.368393;1;NO
+san_bernabe;San Bernabé;25.748719;-100.361675;1;SI
+unidad_modelo;Unidad Modelo;25.742040;-100.355094;1;NO
+aztlan;Aztlán;25.732297;-100.347268;1;NO
+penitenciaria;Penitenciaría;25.723533;-100.342516;1;NO
+alfonso_reyes;Alfonso Reyes;25.715498;-100.342514;1;NO
+mitras;Mitras;25.706174;-100.342464;1;NO
+simon_bolivar;Simón Bolívar;25.698897;-100.343187;1;NO
+hospital;Hospital;25.692020;-100.344120;1;NO
+edison;Edison;25.687125;-100.333678;1;NO
+central;Central;25.687160;-100.325496;1;NO
+cuauhtemoc_l1;Cuauhtémoc;25.686281;-100.316900;1;SI
+del_golfo;Del Golfo;25.685200;-100.306509;1;NO
+felix_u_gomez_l1;Félix U. Gómez;25.684216;-100.296864;1;SI
+parque_fundidora;Parque Fundidora;25.674455;-100.290038;1;NO
+y_griega;Y Griega;25.683656;-100.279445;1;NO
+eloy_cavazos;Eloy Cavazos;25.680205;-100.264249;1;SI
+lerdo_de_tejada;Lerdo de Tejada;25.679915;-100.252222;1;NO
+exposicion;Exposición;25.679582;-100.245440;1;NO
+sendero;Sendero;25.768645;-100.292879;2;SI
+santiago_tapia;Santiago Tapia;25.759539;-100.295639;2;SI
+san_nicolas;San Nicolás;25.753194;-100.297977;2;SI
+anahauc;Anáhuac;25.740008;-100.302608;2;SI
+universidad;Universidad;25.725119;-100.308084;2;SI
+ninos_heroes;Niños Héroes;25.716642;-100.311093;2;SI
+regina;Regina;25.707946;-100.314066;2;SI
+general_anaya;General Anaya;25.696498;-100.316882;2;NO
+cuauhtemoc_l2;Cuauhtémoc;25.686281;-100.316900;2;SI
+alameda;Alameda;25.677052;-100.318315;2;NO
+fundadores;Fundadores;25.672275;-100.318797;2;NO
+padre_mier;Padre Mier;25.668639;-100.315459;2;NO
+general_i_zaragoza_l2;General I. Zaragoza;25.667652;-100.309730;2;SI
+general_i_zaragoza_l3;General I. Zaragoza;25.667652;-100.309730;3;SI
+santa_lucia;Santa Lucía;25.670591;-100.298764;3;SI
+colonia_obrera;Colonia Obrera;25.677896;-100.297725;3;SI
+felix_u_gomez_l3;Félix U. Gómez;25.684216;-100.296864;3;SI
+metalurgicos;Metalúrgicos;25.689994;-100.296118;3;SI
+colonia_moderna;Colonia Moderna;25.700281;-100.292861;3;SI
+ruiz_cortines;Ruiz Cortines;25.703217;-100.288793;3;SI
+los_angeles;Los Ángeles;25.707192;-100.283171;3;SI
+hospital_metropolitano;Hospital Metropolitano;25.713962;-100.273345;3;SI

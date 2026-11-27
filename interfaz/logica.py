@@ -1,6 +1,7 @@
 from datos import cargar_estaciones
 from motor import buscar_ruta
 from datos_csv import cargar_tiempos
+from datetime import datetime
 
 
 def calcular(estado):
@@ -34,10 +35,20 @@ def direcciones(estacion_id):
 
 def tiempoProxTren(estacion_id, terminal_id):
     todosTiempos = cargar_tiempos()
-    #datos csv impresos
-    print(f"Buscando tiempo entre {estacion_id} y {terminal_id} en {len(todosTiempos)} registros.")
+    hora = datetime.now()
+    min = hora.hour * 60 + hora.minute
+    linea = None
+
     for tiempo in todosTiempos:
        #conversion a minusucula para que el programa lo lea bien
         if str(tiempo.get("origen", "")).strip().lower() == str(estacion_id).strip().lower() and str(tiempo.get("destino", "")).strip().lower() == str(terminal_id).strip().lower():
-            return float(tiempo.get("tiempo_viaje", 5))
-    return 4  #devuelve el 4 porque es lo que siempre pone en el csv
+            linea = tiempo.get("linea")
+            break
+
+    frecA = 5 if linea != "linea_3" else 12
+    m = min % 1440
+    frec = frecA if (360 <= m <= 570 or 1020 <= m <= 1260) else 12
+    if min % frec == 0:
+        return 0
+    else:
+        return frec - (min % frec)
