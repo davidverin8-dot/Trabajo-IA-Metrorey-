@@ -14,5 +14,7 @@ class Estado:
         self.oscuro = False
         self.pestana = 0
         # preferencias se envían a buscar_ruta. Habría que hablar con david y sierra para ver como lo nombran
-        self.preferencias = {"evitar_transbordos": False, "accesible": False}
+        self.evitar_transbordos = False 
+        self.accesible = False
+        self.hora_salida = 800
         self.aplicar_tema = None       # lo rellena app.py

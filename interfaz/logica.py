@@ -12,7 +12,7 @@ def calcular(estado):
         return "Origen y destino son la misma estación"
     #si esta eso bien introducido vamos a llamr la funcion donde implementamos el algoritmo A*
     try:
-        tiempo = buscar_ruta(estado.origen, estado.destino, False, False, 800)
+        tiempo = buscar_ruta(estado.origen, estado.destino, estado.accesible, estado.evitar_transbordos, estado.hora_salida)
     #lo tenemos guardado en una variable y ahora miramos que no nos haya devuelto un error, y si tenemos error devolvemos un mensaje
     except Exception as ex:
         return f"Error al calcular la ruta {ex}"
