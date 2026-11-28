@@ -3,6 +3,23 @@ from datos_csv import cargar_estaciones
 # Estaciones favoritas que salen en Inicio (ids).
 FAVORITOS_INICIALES = []
 
+TRANSMETRO_LINEA = {
+    1: [
+        ("Talleres", "Cabezada – La Alianza, Julio A. Roca"),
+        ("Cuauhtémoc", "San Agustín – Gómez Morín"),
+        ("Exposición", "Av. México, Juárez - Vale del Roble Col. Zaragoza – 21 de Enero"),
+    ],
+    2: [
+        ("Sendero", "San Nicolás - Apodaca, Monterreal, Casco - Pedregal"),
+        ("Universidad", "Santo Domingo, Fomerrey 9, Asarco"),
+        ("General I. Zaragoza", "TransMetro Ciudadano (Macroplaza - Distrito Tec"),
+    ],
+    3: [
+        ("Hospital Metropolitano", "Diego Díaz de Berlanga, Casa Blanca, Rómulo Garza - Pueblo Nuevo"),
+        ("Los Ángeles", "Ruta Churubusco"),
+    ],
+}
+
 ESTADO_LINEAS = {
     1: "Funcionando con normalidad",
     2: "Retrasos de hasta 5 minutos",

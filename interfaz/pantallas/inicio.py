@@ -3,6 +3,7 @@ import tema
 from componentes import pantalla, tarjeta, punto_linea, titulo, subtitulo
 from datos_csv import cargar_estaciones
 from logica import direcciones, tiempoProxTren
+from datos import TRANSMETRO_LINEA
 
 
 def crear(page, estado, ir_a):
@@ -59,4 +60,11 @@ def crear(page, estado, ir_a):
             par.append(ft.Container(expand=True))
         filas.append(ft.Row(par, spacing=12))
 
-    return pantalla(buscador, titulo("Favoritos"), *filas)
+    tarjetas_transmetro = []
+    for linea, paradas in TRANSMETRO_LINEA.items():
+        contenido = [ft.Row([punto_linea(linea), ft.Text(f"Línea {linea}", weight=ft.FontWeight.BOLD)])]
+        for estacion, ruta in paradas:
+            contenido.append(ft.Text(f"• {estacion}: {ruta}", size=12))
+        tarjetas_transmetro.append(tarjeta(ft.Column(contenido, spacing=4)))
+
+    return pantalla(buscador, titulo("Favoritos"), *filas, titulo("TransMetro"), *tarjetas_transmetro)
