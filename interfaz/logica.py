@@ -41,7 +41,7 @@ def tiempoProxTren(estacion_id, terminal_id):
 
     for tiempo in todosTiempos:
        #conversion a minusucula para que el programa lo lea bien
-        if str(tiempo.get("origen", "")).strip().lower() == str(estacion_id).strip().lower() and str(tiempo.get("destino", "")).strip().lower() == str(terminal_id).strip().lower():
+        if str(tiempo.get("origen")) == str(estacion_id) and str(tiempo.get("destino")) == str(terminal_id):
             linea = tiempo.get("linea")
             break
 

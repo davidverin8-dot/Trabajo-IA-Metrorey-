@@ -9,37 +9,25 @@ def cargar_estaciones():
             return []
 
         # lo que usa el csv para separar
-        separador = ";" if ";" in lineas[0] else ","
+        separador = ";"
         lector = csv.DictReader(lineas, delimiter=separador)
-
-        # convierte tood en minusculas para que no se raye el python al leer y elimina espacios
-        if lector.fieldnames:
-            lector.fieldnames = [col.strip().lower() for col in lector.fieldnames]
 
         estaciones = []
         for fila in lector:
-            nombre = fila.get("nombre", "").strip()
-            if not nombre:
-                continue
-
+            nombre = fila.get("nombre")
             id_val = fila.get("id")
-
-
             #cambia linea para que python lo pueda entender, lo aclara
-            linea_raw = str(fila.get("linea")).upper().replace("L", "").replace("LINEA", "").strip()
-            linea_num = int(linea_raw) if linea_raw.isdigit() else 1
-
+            linea_num = int(fila.get("linea"))
             #cambia latitud y longitud para que python lo pueda entender, lo aclara
-            lat_raw = str(fila.get("lat")).replace(",", ".").strip()
-            lon_raw = str(fila.get("lon")).replace(",", ".").strip()
-
+            lat_raw = str(fila.get("lat"))
+            lon_raw = str(fila.get("lon"))
             acc = str(fila.get("ascensor")) == "SI"
 
             estaciones.append({
-                "id": str(id_val).strip().lower().replace(" ", "_"),
+                "id": str(id_val),
                 "nombre": nombre,
-                "lat": float(lat_raw) if lat_raw else 0.0,
-                "lon": float(lon_raw) if lon_raw else 0.0,
+                "lat": float(lat_raw),
+                "lon": float(lon_raw),
                 "linea": linea_num,
                 "acc": acc
             })
@@ -53,22 +41,17 @@ def cargar_tiempos():
         if not lineas:
             return []
         #lo que el csv usa para separar
-        separador = ";" if ";" in lineas[0] else ","
+        separador = ";"
         lector = csv.DictReader(lineas, delimiter=separador)
         #convertimos todo en minuscula para que no se raye el python al leer y elimina espacion
-        if lector.fieldnames:
-            lector.fieldnames = [col.strip().lower() for col in lector.fieldnames]
 
         tiempos = []
         for fila in lector:
-            linea = str(fila.get("linea")).strip().lower().replace(" ", "_")
-            origen = str(fila.get("origen")).strip().lower().replace(" ", "_")
-            destino = str(fila.get("destino")).strip().lower().replace(" ", "_")
+            linea = str(fila.get("linea"))
+            origen = str(fila.get("origen"))
+            destino = str(fila.get("destino"))
             #ya que hemos sacado el origen y el destino pillamos el timepo del tramo
-            tiempo = str(fila.get("tiempotramo")).replace(",", ".").strip()
-
-            if not origen or not destino:
-                continue
+            tiempo = str(fila.get("tiempotramo"))
 
             tiempos.append({
                 "linea": linea,
