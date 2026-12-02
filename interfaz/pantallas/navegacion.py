@@ -78,15 +78,37 @@ def crear(page, estado, ir_a):
 
     if estado.ruta:
         r = estado.ruta
+        tiempo = r["coste_total"]
+        horas = tiempo // 100
+        minutos = tiempo % 100
+
+        if (horas > 1 and minutos > 1):
+             mensaje = f"{horas} horas y {minutos} minutos"
+        elif (horas > 1 and minutos == 1):
+            mensaje = f"{horas} horas y {minutos} minuto"
+        elif (horas == 1 and minutos > 1):
+            mensaje = f"{horas} hora y {minutos} minutos"
+        elif (horas == 1 and minutos == 1):
+            mensaje = f"{horas} hora y {minutos} minuto"
+        elif (horas > 1 and minutos == 0):
+            mensaje = f"{horas} horas"
+        elif (horas == 1 and minutos == 0):
+            mensaje = f"{horas} hora"
+        elif (horas == 0 and minutos > 1):
+            mensaje = f"{minutos} minutos"
+       
+
         n = r["n_transbordos"]
         texto_trans = "Sin transbordos" if n == 0 else (
             "1 transbordo" if n == 1 else f"{n} transbordos")
         llegada = hora(r.get("hora_llegada"))
+        salida = hora(r.get("salida"))
 
         bloques.append(tarjeta(ft.Column([
             subtitulo(f"{por_id[estado.origen]['nombre']} → {por_id[estado.destino]['nombre']}"),
-            ft.Text(f"{r['coste_total']:.1f} min", size=30, weight=ft.FontWeight.BOLD),
+            ft.Text(f"{mensaje}", size=30, weight=ft.FontWeight.BOLD),
             ft.Text(f"Hora de salida: {hora(estado.hora_salida)}", weight=ft.FontWeight.W_600),
+            ft.Text(f"Hora del primer tren: {salida}", weight=ft.FontWeight.W_600),
             ft.Text(f"Hora de llegada: {llegada}", weight=ft.FontWeight.W_600),
             ft.Text(texto_trans),
             ft.Divider(),

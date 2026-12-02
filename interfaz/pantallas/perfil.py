@@ -23,7 +23,7 @@ def crear(page, estado, ir_a):
     ])
 
     trans = tarjeta(ft.Row([
-        ft.Icon(ft.Icons.ACCESSIBLE),
+        ft.Icon(ft.Icons.TRAIN),
         ft.Column([ft.Text("Evitar transbordos", weight=ft.FontWeight.W_600, size=13),
                    subtitulo("Evita transbordos", 11)], spacing=0, expand=True),
         ft.Switch(value=estado.evitar_transbordos, on_change=cambia_trans),
@@ -43,5 +43,5 @@ def crear(page, estado, ir_a):
         ft.Switch(value=estado.oscuro, on_change=cambia_oscuro),
     ]))
 
-    return pantalla(tarjeta(cabecera_perfil), titulo("Accesibilidad"), accesibilidad,
-                    titulo("Preferencias"), preferencias, titulo("Evitar transbordos"), trans)
+    return pantalla(tarjeta(cabecera_perfil), titulo("Accesibilidad"), accesibilidad,titulo("Evitar transbordos"), trans,
+                    titulo("Preferencias"), preferencias)
