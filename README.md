@@ -12,3 +12,7 @@ Sergio Morcuende Castell--->sergiomorcuendecastell
 Adrián Pajuelo San Juan--->adrianpajuelo
 
 David Sierra Lanaquera--->SIELANUPM
+
+Tanya Shah Shah --> tanyaashaah
+
+Nerea del Álamo Mariblanca
