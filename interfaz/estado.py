@@ -6,7 +6,6 @@ hora = hora.hour * 100 + hora.minute
 
 class Estado:
     """Lo que comparten todas las pantallas."""
-    """pienso que para lo del usuario tenemos que meter algo para que ellos mismo puedan introducir su correo"""
     def __init__(self):
         self.nombre = "Nombre Apellido"
         self.email = "correo@ejemplo.com"
@@ -16,7 +15,6 @@ class Estado:
         self.favoritos = list(FAVORITOS_INICIALES)
         self.oscuro = False
         self.pestana = 0
-        # preferencias se envían a buscar_ruta. Habría que hablar con david y sierra para ver como lo nombran
         self.evitar_transbordos = False 
         self.accesible = False
         self.hora_salida = hora
