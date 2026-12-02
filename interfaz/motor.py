@@ -1,4 +1,3 @@
-# ESTO HAY QUE CAMBIARLO POR NUESTRO ALGORITMO
 from datos_csv import cargar_estaciones
 from datos_csv import cargar_tiempos
 import heapq
